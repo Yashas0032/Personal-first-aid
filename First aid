@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Personal First Aid</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  /* ============================================================
+     CSS VARIABLES & RESET
+  ============================================================ */
+  :root {
+    --bg:        #f0f4f0;
+    --surface:   #ffffff;
+    --accent:    #2d6a4f;
+    --accent2:   #52b788;
+    --accent3:   #b7e4c7;
+    --text:      #1a2e1f;
+    --muted:     #5a7a62;
+    --border:    #c8dece;
+    --danger:    #c0392b;
+    --warn:      #e67e22;
+    --ok:        #27ae60;
+    --radius:    14px;
+    --shadow:    0 4px 24px rgba(45,106,79,.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ============================================================
+     HEADER
+  ============================================================ */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+  header .logo { font-size: 28px; }
+  header h1 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; letter-spacing: .3px; }
+  header p  { font-size: .82rem; opacity: .78; margin-top: 2px; }
+
+  /* ============================================================
+     LAYOUT
+  ============================================================ */
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* ============================================================
+     DISCLAIMER BOX
+  ============================================================ */
+  .disclaimer {
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: .83rem;
+    color: #6d4c00;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .disclaimer strong { display: block; margin-bottom: 3px; font-size: .87rem; }
+
+  /* ============================================================
+     SECTION CARD
+  ============================================================ */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2 .icon { font-size: 1.1rem; }
+
+  /* ============================================================
+     FORM ELEMENTS
+  ============================================================ */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: block; font-size: .83rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: .3px; }
+  select, input[type=number], input[type=text] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: .92rem;
+    font-family: inherit;
+    background: #fafffe;
+    color: var(--text);
+    transition: border .2s;
+    outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent2); }
+
+  /* Body System Tabs */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    padding: 7px 16px;
+    border-radius: 99px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .18s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Symptom Checkboxes */
+  .symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .sym-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #f3faf5;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+    cursor: pointer;
+    transition: all .15s;
+    font-size: .86rem;
+    font-weight: 500;
+  }
+  .sym-item:hover { border-color: var(--accent2); background: #e8f7ee; }
+  .sym-item.selected { background: var(--accent3); border-color: var(--accent); color: var(--accent); }
+  .sym-item input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+  /* Free-text */
+  .freetext-row { display: flex; gap: 10px; margin-top: 4px; }
+  .freetext-row input { flex: 1; }
+  .freetext-row button {
+    padding: 10px 18px;
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: .88rem;
+    transition: background .18s;
+  }
+  .freetext-row button:hover { background: var(--accent); }
+
+  /* Selected tags */
+  .selected-tags { display: flex; flex-wrap: wrap; gap: 7px; min-height: 32px; margin-top: 10px; }
+  .tag {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 99px;
+    padding: 4px 13px 4px 11px;
+    font-size: .78rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag .remove { cursor: pointer; opacity: .7; font-size: 1rem; line-height: 1; }
+  .tag .remove:hover { opacity: 1; }
+
+  /* ============================================================
+     SUBMIT BUTTON
+  ============================================================ */
+  #checkBtn {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 16px rgba(45,106,79,.25);
+  }
+  #checkBtn:hover { background: #1e4f36; transform: translateY(-1px); }
+  #checkBtn:active { transform: translateY(0); }
+
+  /* ============================================================
+     RESULTS
+  ============================================================ */
+  #results { display: none; }
+
+  .result-summary {
+    background: #e8f5e9;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    font-size: .88rem;
+    color: #2d6a4f;
+    border-left: 4px solid var(--accent2);
+  }
+  .result-summary strong { font-size: .95rem; }
+
+  .disease-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .disease-card:hover { box-shadow: var(--shadow); }
+
+  .disease-card .rank-badge {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 14px;
+    border-bottom-left-radius: var(--radius);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+
+  .disease-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* Score bar */
+  .score-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .score-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: #e0ede4;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+  .score-pct { font-weight: 700; font-size: 1.05rem; color: var(--accent); min-width: 48px; text-align: right; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 99px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .4px;
+    margin-bottom: 10px;
+  }
+  .badge.high   { background: #d4edda; color: #155724; }
+  .badge.medium { background: #fff3cd; color: #856404; }
+  .badge.low    { background: #f8d7da; color: #721c24; }
+
+  .disease-meta { font-size: .82rem; color: var(--muted); margin-bottom: 8px; }
+  .disease-meta span { margin-right: 14px; }
+
+  .matched-symptoms { font-size: .82rem; margin-top: 6px; }
+  .matched-symptoms strong { color: var(--accent); }
+
+  .action-box {
+    margin-top: 14px;
+    background: #f0f9f4;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: .83rem;
+    color: #2d6a4f;
+    border-left: 3px solid var(--accent2);
+  }
+  .action-box .action-title { font-weight: 700; margin-bottom: 2px; }
+
+  /* Doctor note */
+  .doctor-note {
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: .83rem;
+    color: #6d4c00;
+    margin-top: 18px;
+  }
+  .doctor-note strong { display: block; margin-bottom: 3px; }
+
+  /* ============================================================
+     EXPLANATION SECTION
+  ============================================================ */
+  .explain-section { margin-top: 36px; }
+  .explain-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--accent3);
+    padding-bottom: 8px;
+  }
+  .explain-block { margin-bottom: 22px; }
+  .explain-block h3 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .explain-block p, .explain-block li { font-size: .87rem; color: #3a5040; line-height: 1.7; }
+  .explain-block ul { padding-left: 18px; }
+  .formula-box {
+    background: #1a2e1f;
+    color: #b7e4c7;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: monospace;
+    font-size: .88rem;
+    letter-spacing: .3px;
+    margin: 10px 0;
+  }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: .78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Responsive */
+  @media(max-width:600px) {
+    .row2 { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="logo">🩺</div>
+  <div>
+    <h1>Personal First Aid</h1>
+    <p>2nd Semester Engineering Project &nbsp;|&nbsp; Pattern Recognition + Weighted Scoring</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>⚠️ Educational Disclaimer</strong>
+    This tool is for <strong>educational purposes only</strong> and does NOT constitute medical diagnosis or advice.
+    Always consult a qualified doctor if you are unwell or if symptoms persist.
+  </div>
+
+  <!-- ========== INPUT FORM ========== -->
+  <div class="card">
+    <h2><span class="icon">👤</span> Patient Information</h2>
+
+    <!-- Row 1: Name + Age -->
+    <div class="row2" style="margin-bottom:14px">
+      <div>
+        <label for="nameInput">Full Name</label>
+        <input type="text" id="nameInput" placeholder="e.g. Ravi Kumar" />
+      </div>
+      <div>
+        <label for="ageInput">Age (years)</label>
+        <input type="number" id="ageInput" min="1" max="120" placeholder="e.g. 20" />
+      </div>
+    </div>
+
+    <!-- Row 2: Gender + Blood Group -->
+    <div class="row2" style="margin-bottom:14px">
+      <div>
+        <label for="genderInput">Gender</label>
+        <select id="genderInput">
+          <option value="">Select gender…</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+      <div>
+        <label for="bloodInput">Blood Group</label>
+        <select id="bloodInput">
+          <option value="">Select blood group…</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="Unknown">Don't Know</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 3: Duration + Severity -->
+    <div class="row2" style="margin-bottom:14px">
+      <div>
+        <label for="durationInput">Symptom Duration</label>
+        <select id="durationInput">
+          <option value="">Select duration…</option>
+          <option value="1">Less than 1 day</option>
+          <option value="2">1 – 3 days</option>
+          <option value="3">3 – 7 days</option>
+          <option value="4">More than 1 week</option>
+        </select>
+      </div>
+      <div>
+        <label for="severityInput">Symptom Severity</label>
+        <select id="severityInput">
+          <option value="">Select severity…</option>
+          <option value="Mild">Mild – bearable, daily routine not affected</option>
+          <option value="Moderate">Moderate – uncomfortable, some difficulty</option>
+          <option value="Severe">Severe – very uncomfortable, hard to work</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 5: Allergies + Medical History -->
+    <div class="row2" style="margin-bottom:14px">
+      <div>
+        <label for="allergyInput">Known Allergies</label>
+        <input type="text" id="allergyInput" placeholder="e.g. Dust, Pollen, Penicillin" />
+      </div>
+      <div>
+        <label for="medhistInput">Existing Medical Conditions</label>
+        <input type="text" id="medhistInput" placeholder="e.g. Diabetes, Asthma (or None)" />
+      </div>
+    </div>
+
+    <!-- Row 6: Current Medications -->
+    <div style="margin-bottom:4px">
+      <label for="medsInput">Current Medications (if any)</label>
+      <input type="text" id="medsInput" placeholder="e.g. Paracetamol, Vitamin C (or None)" />
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">🫁</span> Select Symptoms</h2>
+
+    <!-- Body-system filter tabs -->
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" onclick="filterSystem('Respiratory', this)">🫁 Respiratory</button>
+      <button class="tab-btn" onclick="filterSystem('Digestive', this)">🍽️ Digestive</button>
+      <button class="tab-btn" onclick="filterSystem('Nervous', this)">🧠 Nervous</button>
+      <button class="tab-btn" onclick="filterSystem('General', this)">🌡️ General</button>
+      <button class="tab-btn" onclick="filterSystem('Skin', this)">🩹 Skin</button>
+    </div>
+
+    <!-- Checkboxes (populated by JS) -->
+    <div class="symptom-grid" id="symptomGrid"></div>
+
+    <!-- Free-text custom symptom -->
+    <label>Or type a custom symptom:</label>
+    <div class="freetext-row">
+      <input type="text" id="customSymptom" placeholder="e.g. neck stiffness" />
+      <button onclick="addCustomSymptom()">Add</button>
+    </div>
+
+    <!-- Selected tags -->
+    <div id="selectedTags" class="selected-tags"></div>
+  </div>
+
+  <!-- CHECK BUTTON -->
+  <button id="checkBtn" onclick="checkSymptoms()">🔍 Analyse Symptoms</button>
+
+  <!-- ========== RESULTS ========== -->
+  <div id="results">
+    <div class="result-summary" id="resultSummary"></div>
+    <div id="diseaseCards"></div>
+
+    <!-- AI Personalised Advice -->
+    <div id="aiAdviceBox" style="display:none;background:#fff;border:1.5px solid #c8dece;border-radius:14px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 24px rgba(45,106,79,.10)">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#2d6a4f;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+        🤖 Personalised Health Advice
+        <span style="font-size:.72rem;background:#e8f5e9;color:#2d6a4f;border-radius:99px;padding:3px 10px;font-family:'DM Sans',sans-serif;font-weight:700">AI Generated</span>
+      </h2>
+      <div id="aiLoading" style="display:flex;align-items:center;gap:10px;color:#5a7a62;font-size:.88rem">
+        <div style="width:18px;height:18px;border:2px solid #b7e4c7;border-top-color:#2d6a4f;border-radius:50%;animation:spin .8s linear infinite"></div>
+        Generating personalised advice based on your profile…
+      </div>
+      <div id="aiContent" style="display:none;font-size:.88rem;color:#1a2e1f;line-height:1.8"></div>
+    </div>
+
+    <div class="doctor-note">
+      <strong>🏥 Medical Advice</strong>
+      If symptoms are severe, worsening, or persist beyond 5–7 days, please <strong>visit a doctor immediately</strong>.
+      Do not self-medicate based on this tool.
+    </div>
+  </div>
+
+  <!-- ========== EXPLANATION SECTION ========== -->
+  <div class="explain-section">
+    <h2>📖 How This Project Works — Viva Explanation</h2>
+
+    <div class="explain-block">
+      <h3>1. Disease Database (JSON)</h3>
+      <p>
+        The core of the project is a small <strong>JSON database</strong> of 10 common diseases. Each disease has:
+      </p>
+      <ul>
+        <li><strong>Name</strong> – e.g. Common Cold, Upset Stomach, Seasonal Fever</li>
+        <li><strong>Body System</strong> – Respiratory, Digestive, Nervous, General</li>
+        <li><strong>Symptoms list</strong> – each symptom has a <code>name</code> and a <code>weight (1–3)</code></li>
+      </ul>
+    </div>
+
+    <div class="explain-block">
+      <h3>2. Weighted Scoring Formula</h3>
+      <p>For each disease, the score is calculated as:</p>
+      <div class="formula-box">
+Score(D)  =  [ Σ (wᵢ × Sᵢ) / Σ wᵢ ]  ×  100
+
+Where:
+  wᵢ  = weight of symptom i  (1 = mild, 2 = moderate, 3 = critical)
+  Sᵢ  = 1 if the user selected symptom i, else 0
+  Σ wᵢ = sum of ALL weights in the disease profile
+      </div>
+      <p>
+        This ensures that a disease with many high-weight symptoms checked scores higher
+        than one where only low-weight symptoms match.
+      </p>
+    </div>
+
+    <div class="explain-block">
+      <h3>3. Pattern Recognition (Combination Logic)</h3>
+      <p>
+        Instead of matching <em>single symptoms</em>, the system checks <em>combinations</em>.
+        A disease scores well only when multiple related symptoms are present together,
+        mimicking how doctors think in clusters — not isolated signs.
+      </p>
+    </div>
+
+    <div class="explain-block">
+      <h3>4. Body System Classification</h3>
+      <ul>
+        <li><strong>Respiratory</strong> – cough, shortness of breath, sore throat, runny nose</li>
+        <li><strong>Digestive</strong> – nausea, vomiting, diarrhoea, stomach pain</li>
+        <li><strong>Nervous</strong> – headache, dizziness, confusion, sensitivity to light</li>
+        <li><strong>General</strong> – fever, fatigue, chills, body ache, loss of appetite</li>
+        <li><strong>Skin</strong> – rash, itching, redness, burning sensation, dry skin</li>
+      </ul>
+      <p>This classification helps narrow down potential disease categories quickly.</p>
+    </div>
+
+    <div class="explain-block">
+      <h3>5. Confidence Levels</h3>
+      <ul>
+        <li><strong>High (≥65%)</strong> – Strong symptom match; most likely the condition</li>
+        <li><strong>Medium (40–64%)</strong> – Partial match; possible but not conclusive</li>
+        <li><strong>Low (&lt;40%)</strong> – Weak match; unlikely but listed for reference</li>
+      </ul>
+    </div>
+
+    <div class="explain-block">
+      <h3>6. Why Weighted Average over Simple Count?</h3>
+      <p>
+        A simple count treats all symptoms equally — fever and a slight cough would rank
+        the same as fever and difficulty breathing. The weighted approach gives more
+        importance to <em>critical diagnostic symptoms</em>, making results more accurate
+        and clinically meaningful.
+      </p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  Personal First Aid &nbsp;•&nbsp; 2nd Semester Engineering Project &nbsp;•&nbsp; Built with HTML, CSS &amp; JavaScript
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT — DATABASE + LOGIC
+============================================================ -->
+<script>
+// ================================================================
+// DATABASE — 10 common diseases with weighted symptoms
+// Weight: 1 = mild indicator, 2 = moderate, 3 = strong/critical
+// ================================================================
+const DISEASES = [
+  {
+    name: "Common Cold",
+    system: "Respiratory",
+    icon: "🤧",
+    symptoms: [
+      { name: "runny nose",       weight: 3 },
+      { name: "sneezing",         weight: 3 },
+      { name: "sore throat",      weight: 2 },
+      { name: "mild cough",       weight: 2 },
+      { name: "mild fever",       weight: 1 },
+      { name: "fatigue",          weight: 1 },
+      { name: "headache",         weight: 1 },
+    ],
+    action: "Rest, stay hydrated, and use saline nasal spray. Usually resolves in 7–10 days."
+  },
+  {
+    name: "Seasonal Fever",
+    system: "General",
+    icon: "🌡️",
+    symptoms: [
+      { name: "high fever",       weight: 3 },
+      { name: "severe body ache", weight: 3 },
+      { name: "fatigue",          weight: 3 },
+      { name: "dry cough",        weight: 2 },
+      { name: "headache",         weight: 2 },
+      { name: "chills",           weight: 2 },
+      { name: "sore throat",      weight: 1 },
+    ],
+    action: "Rest at home, take paracetamol for fever, drink warm fluids like soup or juice. See a doctor if fever lasts more than 3 days."
+  },
+  {
+    name: "Food Poisoning",
+    system: "Digestive",
+    icon: "🍽️",
+    symptoms: [
+      { name: "nausea",           weight: 3 },
+      { name: "vomiting",         weight: 3 },
+      { name: "diarrhoea",        weight: 3 },
+      { name: "stomach cramps",   weight: 3 },
+      { name: "mild fever",       weight: 1 },
+      { name: "fatigue",          weight: 1 },
+    ],
+    action: "Stay hydrated with ORS, avoid solid foods for a few hours, rest. See a doctor if vomiting persists."
+  },
+  {
+    name: "Upset Stomach",
+    system: "Digestive",
+    icon: "😣",
+    symptoms: [
+      { name: "diarrhoea",        weight: 3 },
+      { name: "nausea",           weight: 2 },
+      { name: "stomach cramps",   weight: 2 },
+      { name: "mild fever",       weight: 2 },
+      { name: "vomiting",         weight: 2 },
+      { name: "fatigue",          weight: 1 },
+      { name: "loss of appetite", weight: 1 },
+    ],
+    action: "Drink ORS or plain water regularly. Eat light foods like banana, rice, or toast. Rest well and avoid oily or spicy food."
+  },
+  {
+    name: "Tension Headache",
+    system: "Nervous",
+    icon: "🧠",
+    symptoms: [
+      { name: "headache",         weight: 3 },
+      { name: "neck stiffness",   weight: 2 },
+      { name: "fatigue",          weight: 2 },
+      { name: "eye strain",       weight: 2 },
+      { name: "mild nausea",      weight: 1 },
+    ],
+    action: "Rest in a quiet dark room, apply cold/warm compress, over-the-counter painkillers if needed."
+  },
+  {
+    name: "Stress Headache",
+    system: "Nervous",
+    icon: "⚡",
+    symptoms: [
+      { name: "severe headache",        weight: 3 },
+      { name: "sensitivity to light",   weight: 3 },
+      { name: "sensitivity to sound",   weight: 3 },
+      { name: "nausea",                 weight: 2 },
+      { name: "vomiting",               weight: 2 },
+      { name: "vision disturbance",     weight: 2 },
+      { name: "dizziness",              weight: 1 },
+    ],
+    action: "Rest in a dark and quiet room, apply a cold or warm cloth on your forehead, drink water. Avoid screen time. See a doctor if it repeats often."
+  },
+  {
+    name: "Allergic Rhinitis",
+    system: "Respiratory",
+    icon: "🌸",
+    symptoms: [
+      { name: "sneezing",         weight: 3 },
+      { name: "runny nose",       weight: 3 },
+      { name: "itchy eyes",       weight: 3 },
+      { name: "watery eyes",      weight: 2 },
+      { name: "nasal congestion", weight: 2 },
+      { name: "mild cough",       weight: 1 },
+    ],
+    action: "Avoid known allergens, antihistamines may help. Consult a doctor for long-term allergy management."
+  },
+  {
+    name: "Dehydration",
+    system: "General",
+    icon: "💧",
+    symptoms: [
+      { name: "excessive thirst",  weight: 3 },
+      { name: "dark urine",        weight: 3 },
+      { name: "dizziness",         weight: 2 },
+      { name: "fatigue",           weight: 2 },
+      { name: "headache",          weight: 2 },
+      { name: "dry mouth",         weight: 2 },
+      { name: "muscle cramps",     weight: 1 },
+    ],
+    action: "Drink plenty of water and electrolyte fluids. Rest in a cool environment. Seek help if severe."
+  },
+  {
+    name: "Heat Exhaustion",
+    system: "General",
+    icon: "☀️",
+    symptoms: [
+      { name: "heavy sweating",    weight: 3 },
+      { name: "dizziness",         weight: 3 },
+      { name: "fatigue",           weight: 2 },
+      { name: "nausea",            weight: 2 },
+      { name: "muscle cramps",     weight: 2 },
+      { name: "headache",          weight: 2 },
+      { name: "cool pale skin",    weight: 2 },
+    ],
+    action: "Move to a cool area immediately, drink cool water, apply wet cloth to skin. Seek medical help if symptoms don't improve."
+  },
+  {
+    name: "Acidity & Gas",
+    system: "Digestive",
+    icon: "🔥",
+    symptoms: [
+      { name: "heartburn",              weight: 3 },
+      { name: "chest discomfort",       weight: 3 },
+      { name: "sour taste in mouth",    weight: 3 },
+      { name: "difficulty swallowing",  weight: 2 },
+      { name: "nausea",                 weight: 2 },
+      { name: "bloating",               weight: 1 },
+      { name: "loss of appetite",       weight: 1 },
+    ],
+    action: "Avoid spicy or oily food, eat smaller meals, don't lie down right after eating. A glass of cold milk or antacid can give quick relief."
+  },
+  {
+    name: "Skin Rash & Itching",
+    system: "Skin",
+    icon: "🩹",
+    symptoms: [
+      { name: "skin rash",              weight: 3 },
+      { name: "itching",                weight: 3 },
+      { name: "redness on skin",        weight: 3 },
+      { name: "swelling on skin",       weight: 2 },
+      { name: "dry or flaky skin",      weight: 2 },
+      { name: "burning sensation",      weight: 2 },
+      { name: "mild fever",             weight: 1 },
+    ],
+    action: "Avoid scratching. Apply a mild moisturiser or calamine lotion. Avoid known allergens like certain soaps or foods. See a doctor if rash spreads."
+  },
+  {
+    name: "Sunburn",
+    system: "Skin",
+    icon: "☀️",
+    symptoms: [
+      { name: "redness on skin",        weight: 3 },
+      { name: "burning sensation",      weight: 3 },
+      { name: "skin feels hot",         weight: 3 },
+      { name: "mild fever",             weight: 2 },
+      { name: "skin peeling",           weight: 2 },
+      { name: "fatigue",                weight: 1 },
+      { name: "headache",               weight: 1 },
+    ],
+    action: "Apply aloe vera gel or a cold damp cloth on the affected area. Drink plenty of water and stay in the shade. Avoid more sun exposure until healed."
+  },
+  {
+    name: "Eye Strain & Tiredness",
+    system: "Nervous",
+    icon: "👁️",
+    symptoms: [
+      { name: "eye strain",             weight: 3 },
+      { name: "blurred vision",         weight: 3 },
+      { name: "watery eyes",            weight: 2 },
+      { name: "headache",               weight: 2 },
+      { name: "sensitivity to light",   weight: 2 },
+      { name: "neck stiffness",         weight: 1 },
+      { name: "fatigue",                weight: 1 },
+    ],
+    action: "Follow the 20-20-20 rule: every 20 minutes look at something 20 feet away for 20 seconds. Reduce screen brightness, take breaks, and get enough sleep."
+  },
+  {
+    name: "Muscle Pain & Soreness",
+    system: "General",
+    icon: "💪",
+    symptoms: [
+      { name: "muscle pain",            weight: 3 },
+      { name: "muscle cramps",          weight: 3 },
+      { name: "stiffness in body",      weight: 3 },
+      { name: "swelling in joints",     weight: 2 },
+      { name: "fatigue",                weight: 2 },
+      { name: "mild fever",             weight: 1 },
+      { name: "weakness",               weight: 1 },
+    ],
+    action: "Rest the affected area, apply a warm or cold compress. Light stretching helps. If it's after exercise, it's normal and will ease in 1–2 days."
+  },
+  {
+    name: "Toothache & Gum Pain",
+    system: "General",
+    icon: "🦷",
+    symptoms: [
+      { name: "tooth pain",             weight: 3 },
+      { name: "gum swelling",           weight: 3 },
+      { name: "sensitivity to cold or hot", weight: 3 },
+      { name: "jaw pain",               weight: 2 },
+      { name: "headache",               weight: 1 },
+      { name: "mild fever",             weight: 1 },
+    ],
+    action: "Rinse with warm salt water. Avoid very cold or hot food. Clove oil can give temporary relief. Visit a dentist as soon as possible."
+  },
+  {
+    name: "Throat Infection",
+    system: "Respiratory",
+    icon: "🔴",
+    symptoms: [
+      { name: "sore throat",            weight: 3 },
+      { name: "painful swallowing",     weight: 3 },
+      { name: "swollen tonsils",        weight: 3 },
+      { name: "mild fever",             weight: 2 },
+      { name: "hoarse voice",           weight: 2 },
+      { name: "headache",               weight: 1 },
+      { name: "fatigue",                weight: 1 },
+    ],
+    action: "Gargle with warm salt water 2–3 times a day. Drink warm fluids like honey-ginger tea. Avoid cold drinks. Rest your voice. See a doctor if fever rises."
+  }
+];
+
+// ================================================================
+// Build a flat list of all unique symptoms for the UI
+// ================================================================
+const ALL_SYMPTOMS = [];
+const seen = new Set();
+DISEASES.forEach(d => {
+  d.symptoms.forEach(s => {
+    if (!seen.has(s.name)) {
+      seen.add(s.name);
+      ALL_SYMPTOMS.push({ name: s.name, system: d.system });
+    }
+  });
+});
+ALL_SYMPTOMS.sort((a, b) => a.name.localeCompare(b.name));
+
+// ================================================================
+// STATE
+// ================================================================
+let selectedSymptoms = new Set();
+let currentFilter = 'Respiratory';
+
+// ================================================================
+// RENDER symptom checkboxes
+// ================================================================
+function renderSymptoms(filter) {
+  const grid = document.getElementById('symptomGrid');
+  grid.innerHTML = '';
+  const list = filter === 'all'
+    ? ALL_SYMPTOMS
+    : ALL_SYMPTOMS.filter(s => s.system === filter);
+
+  list.forEach(sym => {
+    const div = document.createElement('div');
+    div.className = 'sym-item' + (selectedSymptoms.has(sym.name) ? ' selected' : '');
+    div.innerHTML = `
+      <input type="checkbox" id="chk_${sym.name.replace(/\s/g,'_')}"
+             ${selectedSymptoms.has(sym.name) ? 'checked' : ''}
+             onchange="toggleSymptom('${sym.name}', this)" />
+      <label for="chk_${sym.name.replace(/\s/g,'_')}" style="cursor:pointer;margin:0">${sym.name}</label>
+    `;
+    div.onclick = (e) => {
+      if (e.target.tagName !== 'INPUT') {
+        const cb = div.querySelector('input');
+        cb.checked = !cb.checked;
+        toggleSymptom(sym.name, cb);
+      }
+    };
+    grid.appendChild(div);
+  });
+}
+
+function toggleSymptom(name, checkbox) {
+  if (checkbox.checked) {
+    selectedSymptoms.add(name);
+  } else {
+    selectedSymptoms.delete(name);
+  }
+  renderTags();
+  renderSymptoms(currentFilter); // refresh selected state
+}
+
+function filterSystem(system, btn) {
+  currentFilter = system;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSymptoms(system);
+}
+
+// ================================================================
+// TAGS
+// ================================================================
+function renderTags() {
+  const container = document.getElementById('selectedTags');
+  container.innerHTML = '';
+  selectedSymptoms.forEach(name => {
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerHTML = `${name} <span class="remove" onclick="removeTag('${name}')">×</span>`;
+    container.appendChild(tag);
+  });
+}
+
+function removeTag(name) {
+  selectedSymptoms.delete(name);
+  renderTags();
+  renderSymptoms(currentFilter);
+}
+
+function addCustomSymptom() {
+  const input = document.getElementById('customSymptom');
+  const val = input.value.trim().toLowerCase();
+  if (!val) return;
+  selectedSymptoms.add(val);
+  renderTags();
+  input.value = '';
+}
+
+// ================================================================
+// WEIGHTED SCORING ALGORITHM
+// Score(D) = [ Σ(wᵢ × Sᵢ) / Σwᵢ ] × 100
+// ================================================================
+function computeScore(disease, userSymptoms) {
+  let weightedMatch = 0;
+  let totalWeight   = 0;
+  let matchedList   = [];
+
+  disease.symptoms.forEach(sym => {
+    totalWeight += sym.weight;
+    if (userSymptoms.has(sym.name)) {
+      weightedMatch += sym.weight;
+      matchedList.push(sym.name);
+    }
+  });
+
+  const score = totalWeight === 0 ? 0 : (weightedMatch / totalWeight) * 100;
+  return { score: Math.round(score), matched: matchedList };
+}
+
+function getConfidence(score) {
+  if (score >= 65) return { label: 'High',   cls: 'high' };
+  if (score >= 40) return { label: 'Medium', cls: 'medium' };
+  return              { label: 'Low',    cls: 'low' };
+}
+
+// ================================================================
+// MAIN CHECK FUNCTION
+// ================================================================
+async function checkSymptoms() {
+  if (selectedSymptoms.size === 0) {
+    alert('Please select at least one symptom before analysing.');
+    return;
+  }
+
+  const name     = document.getElementById('nameInput').value.trim();
+  const age      = document.getElementById('ageInput').value;
+  const gender   = document.getElementById('genderInput').value;
+  const blood    = document.getElementById('bloodInput').value;
+  const duration = document.getElementById('durationInput').value;
+  const severity = document.getElementById('severityInput').value;
+  const allergy  = document.getElementById('allergyInput').value.trim();
+  const medhist  = document.getElementById('medhistInput').value.trim();
+  const meds     = document.getElementById('medsInput').value.trim();
+
+  // Score all diseases
+  const scored = DISEASES.map(d => {
+    const { score, matched } = computeScore(d, selectedSymptoms);
+    return { ...d, score, matched };
+  });
+  scored.sort((a, b) => b.score - a.score);
+  const top3 = scored.slice(0, 3);
+
+  // Build result summary
+  const resultsDiv = document.getElementById('results');
+  const summaryDiv = document.getElementById('resultSummary');
+  const cardsDiv   = document.getElementById('diseaseCards');
+
+  const symList = [...selectedSymptoms].join(', ');
+  const durationLabel = ['','< 1 day','1–3 days','3–7 days','> 1 week'][duration] || 'Not specified';
+
+  summaryDiv.innerHTML = `
+    <strong>📋 Patient Report</strong><br/><br/>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:.85rem">
+      <span>👤 Name: <strong>${name || 'Not specified'}</strong></span>
+      <span>🎂 Age: <strong>${age ? age + ' years' : 'Not specified'}</strong></span>
+      <span>⚧️ Gender: <strong>${gender || 'Not specified'}</strong></span>
+      <span>🩸 Blood Group: <strong>${blood || 'Not specified'}</strong></span>
+      <span>⏱️ Duration: <strong>${durationLabel}</strong></span>
+      <span>🌡️ Severity: <strong>${severity || 'Not specified'}</strong></span>
+      <span>⚠️ Allergies: <strong>${allergy || 'None / Not specified'}</strong></span>
+      <span>🏥 Medical History: <strong>${medhist || 'None / Not specified'}</strong></span>
+      <span style="grid-column:span 2">💊 Current Medications: <strong>${meds || 'None / Not specified'}</strong></span>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #b7e4c7;font-size:.85rem">
+      🔍 Symptoms entered: <strong>${selectedSymptoms.size}</strong> &nbsp;|&nbsp;
+      Analysed: <em>${symList}</em>
+    </div>
+  `;
+
+  // Build disease cards
+  cardsDiv.innerHTML = '';
+  const ranks = ['🥇 1st Match', '🥈 2nd Match', '🥉 3rd Match'];
+  top3.forEach((d, i) => {
+    const conf = getConfidence(d.score);
+    const card = document.createElement('div');
+    card.className = 'disease-card';
+    card.innerHTML = `
+      <div class="rank-badge">${ranks[i]}</div>
+      <h3>${d.icon} ${d.name}</h3>
+      <span class="badge ${conf.cls}">Confidence: ${conf.label}</span>
+      <div class="score-wrap">
+        <div class="score-bar-bg">
+          <div class="score-bar-fill" style="width:0%" data-target="${d.score}"></div>
+        </div>
+        <div class="score-pct">${d.score}%</div>
+      </div>
+      <div class="disease-meta">
+        <span>🫀 System: <strong>${d.system}</strong></span>
+        <span>✅ Matched: <strong>${d.matched.length}/${d.symptoms.length}</strong> symptoms</span>
+      </div>
+      <div class="matched-symptoms">
+        <strong>Matched symptoms:</strong>
+        ${d.matched.length ? d.matched.map(m => `<span style="background:#d4edda;border-radius:5px;padding:2px 7px;margin:2px;display:inline-block;font-size:.8rem">${m}</span>`).join('') : '<em>None</em>'}
+      </div>
+      <div class="action-box">
+        <div class="action-title">💊 Suggested Action</div>
+        ${d.action}
+      </div>
+    `;
+    cardsDiv.appendChild(card);
+  });
+
+  resultsDiv.style.display = 'block';
+  resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Animate score bars
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.target + '%';
+    });
+  }, 200);
+
+  // ================================================================
+  // AI PERSONALISED ADVICE — Anthropic API
+  // ================================================================
+  const aiBox     = document.getElementById('aiAdviceBox');
+  const aiLoading = document.getElementById('aiLoading');
+  const aiContent = document.getElementById('aiContent');
+
+  aiBox.style.display = 'block';
+  aiLoading.style.display = 'flex';
+  aiContent.style.display = 'none';
+
+  // Build patient profile string
+  const patientProfile = `
+Patient Name: ${name || 'Not provided'}
+Age: ${age || 'Not provided'}
+Gender: ${gender || 'Not provided'}
+Blood Group: ${blood || 'Not provided'}
+Symptom Duration: ${durationLabel}
+Severity: ${severity || 'Not provided'}
+Known Allergies: ${allergy || 'None'}
+Existing Medical Conditions: ${medhist || 'None'}
+Current Medications: ${meds || 'None'}
+Reported Symptoms: ${symList}
+Top Matched Conditions: ${top3.map((d,i) => `${i+1}. ${d.name} (${d.score}% match)`).join(', ')}
+  `.trim();
+
+  const prompt = `You are a friendly and caring first aid assistant. A patient has used a Personal First Aid tool and here is their full profile and results:
+
+${patientProfile}
+
+Based on this specific patient profile, please provide:
+1. A warm, personalised greeting using their name if provided
+2. A brief explanation of what their symptoms may indicate (refer to the top matched conditions)
+3. Specific first aid steps they can take RIGHT NOW at home, considering their age, gender, existing conditions, allergies, and current medications
+4. Any special warnings or precautions based on their medical history or allergies
+5. A clear note on when they should see a doctor (be specific based on their severity and duration)
+6. One simple home remedy or lifestyle tip tailored to their profile
+
+Keep the tone friendly, calm, and reassuring — NOT scary. Use simple everyday language. Format using short paragraphs with emoji headings. Keep it under 300 words. End with an encouraging note.
+
+IMPORTANT: Always remind this is for educational purposes only and not a medical diagnosis.`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('\n');
+
+    // Convert markdown-style text to HTML
+    const formatted = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br/>');
+
+    aiLoading.style.display = 'none';
+    aiContent.style.display = 'block';
+    aiContent.innerHTML = `<p>${formatted}</p>`;
+
+  } catch (err) {
+    aiLoading.style.display = 'none';
+    aiContent.style.display = 'block';
+    aiContent.innerHTML = `<p style="color:#c0392b">⚠️ Could not load personalised advice right now. Please follow the suggested actions shown above.</p>`;
+  }
+}
+
+// ================================================================
+// INIT
+// ================================================================
+renderSymptoms('Respiratory');
+</script>
+</body>
+</html>
